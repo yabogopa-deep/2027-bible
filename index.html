@@ -1,0 +1,390 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#365745">
+
+    <title>2027 말씀과 동행</title>
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+    <!-- =================================
+         상단 제목 영역
+         ================================= -->
+
+    <header class="app-header">
+
+        <p class="english-title">
+            2027 BIBLE READING
+        </p>
+
+        <h1>2027 말씀과 동행</h1>
+
+        <p class="subtitle">
+            읽는 기쁨을 넘어, 말씀과 함께 걷는 매일의 기록
+        </p>
+
+
+        <div class="bible-verse">
+
+            <p class="verse-text">
+                모든 성경은 하나님의 감동으로 된 것으로<br>
+        교훈과 책망과 바르게 함과 의로 교육하기에 유익하니
+            </p>
+
+            <p class="verse-reference">
+                디모데후서 3:16
+            </p>
+
+        </div>
+
+    </header>
+
+
+    <!-- =================================
+         월별 선택 영역
+         ================================= -->
+
+    <nav class="card month-section">
+
+        <h2>월별 통독 일정</h2>
+
+        <p class="month-guide">
+            원하는 월을 선택해 주세요.
+        </p>
+
+        <div class="month-buttons" id="monthButtons">
+
+            <button type="button" class="month-btn active"
+                    data-month="1">1월</button>
+
+            <button type="button" class="month-btn"
+                    data-month="2">2월</button>
+
+            <button type="button" class="month-btn"
+                    data-month="3">3월</button>
+
+            <button type="button" class="month-btn"
+                    data-month="4">4월</button>
+
+            <button type="button" class="month-btn"
+                    data-month="5">5월</button>
+
+            <button type="button" class="month-btn"
+                    data-month="6">6월</button>
+
+            <button type="button" class="month-btn"
+                    data-month="7">7월</button>
+
+            <button type="button" class="month-btn"
+                    data-month="8">8월</button>
+
+            <button type="button" class="month-btn"
+                    data-month="9">9월</button>
+
+            <button type="button" class="month-btn"
+                    data-month="10">10월</button>
+
+            <button type="button" class="month-btn"
+                    data-month="11">11월</button>
+
+            <button type="button" class="month-btn"
+                    data-month="12">12월</button>
+
+        </div>
+
+        <button type="button"
+                id="todayBtn"
+                class="today-btn secondary-btn">
+
+            오늘의 통독 일정
+
+        </button>
+
+    </nav>
+
+
+    <main>
+
+        <!-- =================================
+             성경통독 진행 현황
+             ================================= -->
+
+        <section class="card progress-section">
+
+            <h2>나의 성경통독 현황</h2>
+
+            <div class="progress-info">
+
+                <span>전체 통독 진행률</span>
+
+                <strong id="progressPercent">
+                    0%
+                </strong>
+
+            </div>
+
+            <progress id="progressBar"
+                      value="0"
+                      max="100"
+                      aria-label="성경통독 진행률">
+            </progress>
+
+            <div class="stats">
+
+                <div class="stat-item">
+
+                    <strong id="totalDays">365</strong>
+
+                    <p>전체 일수</p>
+
+                </div>
+
+                <div class="stat-item">
+
+                    <strong id="completedDays">0</strong>
+
+                    <p>완료 일수</p>
+
+                </div>
+
+                <div class="stat-item">
+
+                    <strong id="remainingDays">365</strong>
+
+                    <p>남은 일수</p>
+
+                </div>
+
+            </div>
+
+            <p class="encouragement"
+   id="encouragement">
+
+    하루하루 말씀과 함께 걸어갑니다.
+
+</p>
+
+
+<!-- 12-9-01. 통독 현황 공유 버튼 -->
+
+<div class="reading-share">
+
+<!-- 12-9-03. 통독 현황 공유자 정보 -->
+
+<div class="share-profile">
+
+    <div class="share-field">
+
+        <label for="shareName">성명</label>
+
+        <input type="text"
+               id="shareName"
+               placeholder="이름을 입력해 주세요."
+               maxlength="30">
+
+    </div>
+
+    <div class="share-field">
+
+        <label for="shareGroup">소속 구역</label>
+
+        <input type="text"
+               id="shareGroup"
+               placeholder="예: 1지구 3구역"
+               maxlength="50">
+
+    </div>
+
+</div>
+
+
+    <button type="button"
+            id="shareReadingBtn"
+            class="share-btn">
+
+        나의 통독 현황 보내기
+
+    </button>
+
+    <button type="button"
+            id="copyReadingBtn"
+            class="secondary-btn">
+
+        통독 현황 복사
+
+    </button>
+
+    <p id="readingShareMessage"
+       aria-live="polite">
+    </p>
+
+</div>
+
+</section>
+
+
+<!-- =================================
+     일별 성경통독 목록
+     ================================= -->
+
+<section class="card reading-section">
+
+    <h2 id="readingTitle">
+        2027년 1월 성경통독
+    </h2>
+
+            <ul class="reading-list"
+                id="readingList">
+            </ul>
+
+        </section>
+
+
+        <!-- =================================
+             말씀 묵상 기록
+             ================================= -->
+
+        <section class="card memo-section"
+                 id="memoSection">
+
+            <h2>오늘의 말씀 묵상</h2>
+
+            <p class="memo-guide">
+                말씀을 읽고 마음에 남은 내용을 기록해 보세요.
+            </p>
+
+            <div class="memo-field">
+
+                <label for="memoDate">
+                    묵상 날짜
+                </label>
+
+                <input type="date"
+                       id="memoDate"
+                       min="2027-01-01"
+                       max="2027-12-31"
+                       value="2027-01-01">
+
+            </div>
+
+            <div class="memo-field">
+
+                <label for="memoText">
+                    묵상 내용
+                </label>
+
+                <textarea id="memoText"
+                          rows="6"
+                          placeholder="오늘 읽은 말씀, 깨달음, 삶에 적용하고 싶은 내용을 적어 보세요."></textarea>
+
+            </div>
+
+            <button type="button"
+                    class="save-btn"
+                    id="saveMemoBtn">
+
+                묵상 기록 저장
+
+            </button>
+
+            <p id="memoMessage"
+               class="message"
+               aria-live="polite">
+            </p>
+
+        </section>
+
+
+        <!-- =================================
+             통독 및 묵상 기록 관리
+             ================================= -->
+
+        <section class="card record-section">
+
+            <h2>나의 통독 기록 관리</h2>
+
+            <p class="memo-guide">
+                기록은 현재 사용 중인 브라우저에 저장됩니다.
+                중요한 기록은 정기적으로 백업해 주세요.
+            </p>
+
+
+            <!-- 백업 버튼 -->
+
+            <button type="button"
+                    id="backupBtn"
+                    class="secondary-btn">
+
+                통독 및 묵상 기록 백업
+
+            </button>
+
+
+            <!-- 백업 불러오기 버튼 -->
+
+            <button type="button"
+                    id="restoreBtn"
+                    class="secondary-btn">
+
+                백업 기록 불러오기
+
+            </button>
+
+
+            <!-- 백업 파일 선택 -->
+
+            <input type="file"
+                   id="restoreFile"
+                   accept=".json,application/json"
+                   hidden>
+
+
+            <!-- 기록 관리 안내 메시지 -->
+
+            <p id="recordMessage"
+               class="message"
+               aria-live="polite">
+            </p>
+
+        </section>
+
+    </main>
+
+
+    <!-- =================================
+         하단 영역
+         ================================= -->
+
+    <footer>
+
+        <p>2027 말씀과 동행</p>
+
+        <p>매일 말씀으로 채워가는 삶</p>
+
+    </footer>
+
+
+    <!-- =================================
+         JavaScript 파일 연결
+         ================================= -->
+
+    <script src="bible-data.js"></script>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
+

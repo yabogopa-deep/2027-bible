@@ -1,0 +1,1040 @@
+/* 13-2-B. 페이퍼로지 웹폰트 연결 */
+
+@import url('https://cdn.jsdelivr.net/gh/fonts-archive/Paperlogy/Paperlogy.css');
+
+/* =================================
+   2027 말씀과 동행
+   제9강 CSS 디자인 및 모바일 최적화
+   제11강 STEP 6 완료 항목 디자인
+   ================================= */
+
+
+/* =================================
+   STEP 1. CSS 기본 설정
+   ================================= */
+
+/* 1. 디자인 색상 변수 */
+
+:root {
+    --background-color: #F4F3EA;
+    --primary-color: #365745;
+    --accent-color: #476D50;
+    --secondary-color: #E1E8DA;
+    --card-color: #FFFFFF;
+    --text-color: #26332C;
+    --muted-color: #536B57;
+    --border-color: #CCD5C8;
+}
+
+
+/* 2. 전체 요소 기본 설정 */
+
+* {
+    box-sizing: border-box;
+}
+
+
+/* 3. 전체 화면 기본 디자인 */
+
+body {
+    margin: 0;
+    padding: 20px;
+
+    font-family: "맑은 고딕", Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.7;
+
+    background-color: var(--background-color);
+    color: var(--text-color);
+}
+
+
+/* 4. 화면 최대 너비 설정 */
+
+header,
+nav,
+main,
+footer {
+    max-width: 800px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+
+/* 5. 제목 기본 색상 */
+
+h1,
+h2 {
+    color: var(--primary-color);
+}
+
+
+/* =================================
+   STEP 2. 앱 상단 제목 및 말씀 디자인
+   ================================= */
+
+/* 1. 상단 전체 영역 */
+
+.app-header {
+    text-align: center;
+    padding: 30px 10px;
+}
+
+
+/* 2. 영문 제목 */
+
+.english-title {
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    color: var(--muted-color);
+    margin: 0 0 10px;
+}
+
+
+/* 3. 앱 제목 */
+
+.app-header h1 {
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--primary-color);
+    margin: 0 0 12px;
+}
+
+
+/* 4. 소개 문구 */
+
+.subtitle {
+    font-size: 16px;
+    color: var(--muted-color);
+    margin: 0 0 24px;
+}
+
+
+/* 5. 성경 말씀 상자 */
+
+.bible-verse {
+    background-color: var(--secondary-color);
+    padding: 24px;
+    border-radius: 16px;
+}
+
+
+/* 6. 성경 말씀 본문 */
+
+.verse-text {
+    font-size: 17px;
+    line-height: 1.9;
+    color: var(--primary-color);
+    margin: 0;
+    word-break: keep-all;
+}
+
+
+/* 7. 성경 장절 */
+
+.verse-reference {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--accent-color);
+    margin: 16px 0 0;
+}
+
+
+/* =================================
+   STEP 3. 카드 및 통독 진행률 디자인
+   ================================= */
+
+/* 1. 공통 카드 디자인 */
+
+.card {
+    background-color: var(--card-color);
+    padding: 24px;
+    margin-bottom: 20px;
+    border-radius: 16px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+}
+
+
+/* 2. 카드 제목 */
+
+.card h2 {
+    font-size: 22px;
+    margin: 0 0 18px;
+    color: var(--primary-color);
+}
+
+
+/* 3. 진행률 안내 문구 */
+
+.progress-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+    color: var(--muted-color);
+}
+
+
+/* 4. 진행률 숫자 */
+
+#progressPercent {
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--primary-color);
+}
+
+
+/* 5. 진행률 막대 */
+
+#progressBar {
+    display: block;
+    width: 100%;
+    height: 16px;
+    appearance: none;
+    border: none;
+    border-radius: 10px;
+    overflow: hidden;
+    background-color: var(--secondary-color);
+}
+
+
+/* Chrome, Edge, Safari */
+
+#progressBar::-webkit-progress-bar {
+    background-color: var(--secondary-color);
+    border-radius: 10px;
+}
+
+
+/* 진행률이 채워지는 부분 */
+
+#progressBar::-webkit-progress-value {
+    background-color: var(--accent-color);
+    border-radius: 10px;
+}
+
+
+/* Firefox 브라우저 */
+
+#progressBar::-moz-progress-bar {
+    background-color: var(--accent-color);
+    border-radius: 10px;
+}
+
+
+/* 6. 통계 전체 영역 */
+
+.stats {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+
+/* 7. 각각의 통계 항목 */
+
+.stat-item,
+.stats > div {
+    flex: 1;
+    min-width: 0;
+    background-color: #F2F5EF;
+    padding: 16px 6px;
+    border-radius: 12px;
+    text-align: center;
+}
+
+
+/* 8. 통계 숫자 */
+
+.stats strong {
+    display: block;
+    font-size: 28px;
+    color: var(--primary-color);
+}
+
+
+/* 9. 통계 설명 */
+
+.stats p {
+    font-size: 14px;
+    color: var(--muted-color);
+    margin: 4px 0 0;
+}
+
+
+/* 10. 격려 문구 */
+
+.encouragement {
+    text-align: center;
+    font-size: 14px;
+    color: var(--muted-color);
+    margin: 20px 0 0;
+}
+
+
+/* =================================
+   STEP 4. Grid 월별 선택 버튼 디자인
+   ================================= */
+
+/* 1. 월별 버튼 전체 영역 */
+
+.month-buttons,
+.month-grid {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 10px;
+}
+
+
+/* 2. 월별 선택 버튼 */
+
+.month-btn {
+    background-color: var(--secondary-color);
+    color: var(--primary-color);
+
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+
+    padding: 12px 8px;
+    min-height: 44px;
+
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 600;
+
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+
+/* 3. 마우스를 올렸을 때 */
+
+.month-btn:hover {
+    background-color: var(--border-color);
+}
+
+
+/* 4. 선택된 월 버튼 */
+
+.month-btn.active {
+    background-color: var(--primary-color);
+    color: #FFFFFF;
+    border-color: var(--primary-color);
+}
+
+
+/* =================================
+   STEP 5. Flex 통독 목록 디자인
+   ================================= */
+
+/* 1. 전체 통독 목록 */
+
+.reading-list,
+#readingList {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+
+/* 2. 하루 통독 항목 */
+
+.reading-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+
+    background-color: #F8F9F5;
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+
+    padding: 16px;
+    margin-bottom: 10px;
+
+    transition: background-color 0.2s,
+                border-color 0.2s;
+}
+
+
+/* 3. 통독 정보 영역 */
+
+.reading-info {
+    flex: 1;
+    min-width: 0;
+}
+
+
+/* 4. 날짜 표시 */
+
+.reading-date {
+    font-size: 14px;
+    color: var(--muted-color);
+    margin: 0 0 4px;
+}
+
+
+/* 5. 성경 이름과 읽기 분량 */
+
+.reading-book {
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--primary-color);
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+
+/* 6. 체크박스 영역 */
+
+.reading-check {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+}
+
+
+/* 7. 체크박스 */
+
+.reading-check input[type="checkbox"] {
+    width: 24px;
+    height: 24px;
+    accent-color: var(--accent-color);
+    cursor: pointer;
+}
+
+
+/* 8. 완료 글씨 */
+
+.reading-check label {
+    font-size: 15px;
+    color: var(--muted-color);
+    cursor: pointer;
+}
+
+
+/* =================================
+   STEP 6. 묵상 입력창 및 버튼 디자인
+   ================================= */
+
+/* 1. 묵상 기록 안내 문구 */
+
+.memo-description,
+.guide {
+    font-size: 14px;
+    color: var(--muted-color);
+    margin: 0 0 16px;
+}
+
+
+/* 2. 묵상 날짜 선택창 */
+
+input[type="date"] {
+    display: block;
+    width: 100%;
+
+    padding: 12px;
+    margin-bottom: 12px;
+
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+
+    background-color: #F8F9F5;
+    color: var(--text-color);
+
+    font-family: inherit;
+    font-size: 16px;
+}
+
+
+/* 3. 묵상 기록 입력창 */
+
+textarea {
+    display: block;
+    width: 100%;
+    min-height: 150px;
+
+    padding: 16px;
+    margin-bottom: 16px;
+
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+
+    background-color: #F8F9F5;
+    color: var(--text-color);
+
+    font-family: inherit;
+    font-size: 16px;
+    line-height: 1.8;
+
+    resize: vertical;
+}
+
+
+/* 4. 입력창 안내 문구 */
+
+textarea::placeholder {
+    color: var(--muted-color);
+}
+
+
+/* 5. 입력창 선택 상태 */
+
+textarea:focus,
+input[type="date"]:focus {
+    outline: 2px solid var(--accent-color);
+    outline-offset: 2px;
+}
+
+
+/* 6. 묵상 기록 저장 버튼 */
+
+.save-btn,
+#saveMemoBtn {
+    display: block;
+    width: 100%;
+    min-height: 44px;
+
+    padding: 14px;
+
+    background-color: var(--primary-color);
+    color: #FFFFFF;
+
+    border: none;
+    border-radius: 10px;
+
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 600;
+
+    cursor: pointer;
+}
+
+
+/* 7. 저장 버튼 마우스 효과 */
+
+.save-btn:hover,
+#saveMemoBtn:hover {
+    background-color: var(--accent-color);
+}
+
+
+/* 8. 보조 버튼 */
+
+.secondary-btn {
+    display: block;
+    width: 100%;
+    min-height: 44px;
+
+    padding: 12px;
+    margin-top: 10px;
+
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+
+    background-color: var(--secondary-color);
+    color: var(--primary-color);
+
+    font-family: inherit;
+    font-size: 15px;
+
+    cursor: pointer;
+}
+
+
+/* 9. 저장 결과 안내 */
+
+.message,
+.save-message {
+    font-size: 14px;
+    color: var(--accent-color);
+    text-align: center;
+    margin-top: 12px;
+}
+
+
+/* 10. 하단 영역 */
+
+footer {
+    text-align: center;
+    padding: 20px 10px;
+    font-size: 13px;
+    color: var(--muted-color);
+}
+
+
+/* =================================
+   STEP 7. 반응형 웹 및 스마트폰 최적화
+   ================================= */
+
+/* 스마트폰 화면 */
+
+@media (max-width: 600px) {
+
+    body {
+        padding: 12px;
+        font-size: 15px;
+    }
+
+    .app-header {
+        padding: 24px 4px;
+    }
+
+    .app-header h1 {
+        font-size: 28px;
+    }
+
+    .english-title {
+        font-size: 12px;
+        letter-spacing: 2px;
+    }
+
+    .subtitle {
+        font-size: 14px;
+    }
+
+    .bible-verse {
+        padding: 18px;
+    }
+
+    .verse-text {
+        font-size: 16px;
+    }
+
+    .card {
+        padding: 18px;
+        margin-bottom: 16px;
+    }
+
+    .card h2 {
+        font-size: 20px;
+    }
+
+    #progressPercent {
+        font-size: 24px;
+    }
+
+    .stats {
+        gap: 6px;
+    }
+
+    .stat-item,
+    .stats > div {
+        padding: 12px 4px;
+    }
+
+    .stats strong {
+        font-size: 24px;
+    }
+
+    .stats p {
+        font-size: 12px;
+    }
+
+    .month-buttons,
+    .month-grid {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 8px;
+    }
+
+    .month-btn {
+        font-size: 15px;
+        padding: 10px 6px;
+    }
+
+    .reading-item {
+        padding: 12px;
+        gap: 8px;
+    }
+
+    .reading-book {
+        font-size: 16px;
+    }
+
+    .reading-date {
+        font-size: 13px;
+    }
+
+    .reading-check label {
+        font-size: 14px;
+    }
+
+    textarea {
+        font-size: 16px;
+        padding: 12px;
+    }
+
+}
+
+
+/* 작은 스마트폰 화면 */
+
+@media (max-width: 360px) {
+
+    .month-buttons,
+    .month-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .card {
+        padding: 14px;
+    }
+
+    .app-header h1 {
+        font-size: 25px;
+    }
+
+    .reading-check {
+        gap: 4px;
+    }
+
+    .reading-check label {
+        font-size: 12px;
+    }
+
+}
+
+
+/* =================================
+   제11강 STEP 6. 완료 항목 디자인 변경
+   ================================= */
+
+/* 1. 통독 완료 항목 배경색 변경 */
+
+.reading-item.completed {
+    background-color: var(--secondary-color);
+    border-color: var(--accent-color);
+}
+
+
+/* 2. 통독 완료 성경 이름 취소선 */
+
+.reading-item.completed .reading-book {
+    text-decoration: line-through;
+    color: var(--muted-color);
+}
+
+
+/* 3. 통독 완료 날짜 색상 */
+
+.reading-item.completed .reading-date {
+    color: var(--accent-color);
+}
+
+
+/* 4. 완료 글씨 디자인 */
+
+.reading-item.completed .reading-check label {
+    color: var(--primary-color);
+    font-weight: 600;
+}
+
+/* =================================
+   12-8-04-A. 교회 표어 이미지 디자인
+   ================================= */
+
+.church-theme {
+    margin: 0 0 20px;
+}
+
+.church-theme img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 14px;
+}
+
+/* =================================
+   12-8-04-B. 블루 & 골드 최종 디자인
+   ================================= */
+
+/* 1. 전체 색상 변수 */
+
+:root {
+    --background-color: #EFF5FA;
+    --primary-color: #142B50;
+    --accent-color: #285B86;
+    --secondary-color: #DBE8F3;
+    --card-color: #FFFFFF;
+    --text-color: #24364B;
+    --muted-color: #526B83;
+    --border-color: #C8D7E5;
+    --gold-color: #A17A25;
+}
+
+/* 2. 전체 화면 */
+
+body {
+    background-color: var(--background-color);
+    color: var(--text-color);
+}
+
+/* 3. 상단 영문 제목 */
+
+.english-title {
+    color: var(--gold-color);
+    font-weight: 700;
+}
+
+/* 4. 앱 제목 및 카드 제목 */
+
+.app-header h1,
+.card h2 {
+    color: var(--primary-color);
+}
+
+/* 5. 성경 말씀 상자 */
+
+.bible-verse {
+    background-color: var(--secondary-color);
+}
+
+/* 6. 월별 선택 버튼 */
+
+.month-btn {
+    background-color: var(--secondary-color);
+    color: var(--primary-color);
+    border-color: var(--border-color);
+}
+
+.month-btn:hover,
+.month-btn.active {
+    background-color: var(--primary-color);
+    color: #FFFFFF;
+}
+
+/* 7. 통독 현황 카드 */
+
+.stat-item {
+    background-color: var(--background-color);
+}
+
+/* 8. 일별 통독 목록 */
+
+.reading-item {
+    background-color: #F5F8FC;
+    border-color: var(--border-color);
+}
+
+.reading-date {
+    color: var(--muted-color);
+}
+
+.reading-book {
+    color: var(--primary-color);
+}
+
+/* 9. 완료된 통독 항목 */
+
+.reading-item.completed {
+    background-color: var(--secondary-color);
+    border-color: var(--accent-color);
+}
+
+.reading-item.completed .reading-book {
+    color: var(--muted-color);
+    text-decoration: line-through;
+}
+
+.reading-check input[type="checkbox"] {
+    accent-color: var(--accent-color);
+}
+
+/* 10. 묵상 입력창 */
+
+#memoDate,
+#memoText {
+    background-color: #F5F8FC;
+    color: var(--text-color);
+    border-color: var(--border-color);
+}
+
+#memoDate:focus,
+#memoText:focus {
+    border-color: var(--accent-color);
+}
+
+/* 11. 묵상 기록 저장 버튼 */
+
+.save-btn {
+    background-color: var(--primary-color);
+    color: #FFFFFF;
+}
+
+.save-btn:hover {
+    background-color: var(--accent-color);
+}
+
+/* 12. 오늘 일정 및 기록 관리 버튼 */
+
+#todayBtn,
+#backupBtn,
+#restoreBtn {
+    background-color: var(--secondary-color);
+    color: var(--primary-color);
+    border-color: var(--border-color);
+}
+
+#todayBtn:hover,
+#backupBtn:hover,
+#restoreBtn:hover {
+    background-color: var(--accent-color);
+    color: #FFFFFF;
+}
+
+/* 13. 하단 문구 */
+
+footer {
+    color: var(--muted-color);
+}
+
+/* =================================
+   12-9-02. 통독 현황 공유 버튼 디자인
+   ================================= */
+
+/* 1. 공유 버튼 전체 영역 */
+
+.reading-share {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+
+    margin-top: 24px;
+    padding-top: 20px;
+
+    border-top: 1px solid var(--border-color);
+}
+
+
+/* 2. 공유 버튼 공통 설정 */
+
+.reading-share button {
+    width: 100%;
+    min-height: 48px;
+
+    padding: 14px 20px;
+
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 600;
+
+    border-radius: 10px;
+    cursor: pointer;
+
+    transition: background-color 0.2s;
+}
+
+
+/* 3. 통독 현황 보내기 버튼 */
+
+#shareReadingBtn {
+    background-color: var(--primary-color);
+    color: #FFFFFF;
+    border: 1px solid var(--primary-color);
+}
+
+#shareReadingBtn:hover {
+    background-color: var(--accent-color);
+}
+
+
+/* 4. 통독 현황 복사 버튼 */
+
+#copyReadingBtn {
+    background-color: var(--secondary-color);
+    color: var(--primary-color);
+    border: 1px solid var(--border-color);
+}
+
+#copyReadingBtn:hover {
+    background-color: var(--accent-color);
+    color: #FFFFFF;
+}
+
+
+/* 5. 공유 결과 안내 문구 */
+
+#readingShareMessage {
+    margin: 0;
+
+    font-size: 14px;
+    color: var(--muted-color);
+    text-align: center;
+}
+
+
+/* 6. 모바일 화면 최적화 */
+
+@media (max-width: 600px) {
+
+    .reading-share button {
+        font-size: 15px;
+        padding: 14px 10px;
+    }
+
+}
+
+/* =================================
+   12-9-03. 공유자 정보 입력창 디자인
+   ================================= */
+
+.share-profile {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.share-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+}
+
+.share-field label {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--primary-color);
+}
+
+.share-field input {
+    width: 100%;
+    padding: 12px;
+
+    font-family: inherit;
+    font-size: 16px;
+    color: var(--text-color);
+
+    background-color: #F5F8FC;
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+}
+
+.share-field input:focus {
+    border-color: var(--accent-color);
+}
+
+
+/* 모바일 화면 */
+
+@media (max-width: 600px) {
+
+    .share-profile {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+/* =================================
+   13-2-B. 전체 페이퍼로지 글꼴 적용
+   ================================= */
+
+body,
+button,
+input,
+textarea,
+select {
+    font-family: 'Paperlogy', "맑은 고딕", sans-serif;
+}
